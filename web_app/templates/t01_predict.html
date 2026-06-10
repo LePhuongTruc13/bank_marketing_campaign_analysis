@@ -1,0 +1,267 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Bank Term Deposit Prediction System</title>
+        <link rel="stylesheet"
+            href="{{ url_for('static', filename='css/style.css') }}">
+    </head>
+    <body>
+        <div class="network-bg"></div>
+
+        <header class="header">
+            <div class="header-title">Bank Term Deposit <br>Prediction System</div>
+            <div class="header-icon">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="#ffffff">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 .79c1.07.16 2.08.57 2.95 1.19L14.71 5.2c-.52-.28-1.1-.41-1.71-.41V2.79zm-2 0v2c-.61 0-1.19.13-1.71.41L8.05 3.98C8.92 3.36 9.93 2.95 11 2.79zM4.2 8.05l1.22 1.22c-.28.52-.41 1.1-.41 1.73H3c.16-1.07.57-2.08 1.2-2.95zM3 13h2c0 .63.13 1.21.41 1.73l-1.22 1.22C3.57 15.08 3.16 14.07 3 13zm5.05 6.97c-.93-.62-1.74-1.43-2.36-2.36l1.22-1.22c.52.28 1.1.41 1.73.41v2.41zm5.95-.41c.63 0 1.21-.13 1.73-.41l1.22 1.22c-.62.93-1.43 1.74-2.36 2.36v-2.41zm4.8-2.76l-1.22-1.22c.28-.52.41-1.1.41-1.73h2.41c-.16 1.07-.57 2.08-1.2 2.95zm2.2-4.8h-2.41c0-.63-.13-1.21-.41-1.73l1.22-1.22c.63.87 1.04 1.88 1.2 2.95z"/>
+                </svg>
+            </div>
+        </header>
+
+        <main class="container">
+            
+            <section class="column">
+                <h2 class="section-title">INPUT FORM</h2>
+                <form class="input-form"  id="predictionForm">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>JOB</label>
+                            <input type="text" name="job" placeholder="Input job....">
+                        </div>
+                        <div class="form-group">
+                            <label>AGE</label>
+                            <input type="text" name="age" placeholder="Input age...">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>PREVIOUS</label>
+                            <input type="text" name="previous" placeholder="Input previous....">
+                        </div>
+                        <div class="form-group">
+                            <label>CAMPAIGN</label>
+                            <input type="text" name="campaign" placeholder="Input campaign...">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                    <div class="form-group">
+                        <label>DURATION</label>
+                        <input
+                            type="number"
+                            name="duration"
+                            placeholder="Input call duration (seconds)..."
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label>PDAYS</label>
+                        <input
+                            type="number"
+                            name="pdays"
+                            placeholder="Input days since last contact..."
+                        >
+                    </div>
+                </div>
+
+                    <div class="form-group full-width">
+                        <label>CONTACT</label>
+                        <input type="text" name="contact" placeholder="Input contact types....">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>PREVIOUS OUTCOME</label>
+                        <div class="select-wrapper">
+                            <select name="poutcome">
+                                <option value="" disabled selected></option>
+                                <option value="success">Success</option>
+                                <option value="failure">Failure</option>
+                                <option value="nonexistent">Nonexistent</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row triple">
+                        <div class="form-group">
+                            <label>MARITAL</label>
+                            <div class="select-wrapper">
+                                <select name="marital">
+                                    <option value="" disabled selected></option>
+                                    <option value="divorced">Divorced</option>
+                                    <option value="married">Married</option>
+                                    <option value="single">Single</option>
+                                    <option value="unknown">Unknown</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>EDUCATION</label>
+                            <div class="select-wrapper">
+                                <select name="education">
+                                    <option value="" disabled selected></option>
+                                    <option value="basic.4y">Basic.4y</option>
+                                    <option value="basic.6y">Basic.6y</option>
+                                    <option value="basic.9y">Basic.9y</option>
+                                    <option value="high.school">High.school</option>
+                                    <option value="illiterate">Illiterate</option>
+                                    <option value="illiterate">Illiterate</option>
+                                    <option value="not specified">Not specified</option>
+                                    <option value="professional.course">Professional.course</option>
+                                    <option value="university.degree">University.degree</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>DEFAULT</label>
+                            <div class="select-wrapper">
+                                <select name="default">
+                                    <option value="" disabled selected></option>
+                                    <option value="not specified">Not specified</option>
+                                    <option value="no">No</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row triple">
+                        <div class="form-group">
+                            <label>HOUSING LOAN</label>
+                            <div class="select-wrapper">
+                                <select name="housing">
+                                    <option value="" disabled selected></option>
+                                    <option value="yes">Yes</option>
+                                    <option value="no">No</option>
+                                    <option value="not specified">Not specified</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>PERSONAL LOAN</label>
+                            <div class="select-wrapper">
+                                <select name="loan">
+                                    <option value="" disabled selected></option>
+                                    <option value="yes">Yes</option>
+                                    <option value="no">No</option>
+                                    <option value="not specified">Not specified</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>MONTH</label>
+                            <div class="select-wrapper">
+                                <select name="month">
+                                    <option value="" disabled selected></option>
+                                    <option value="mar">March</option>
+                                    <option value="apr">April</option>
+                                    <option value="may">May</option>
+                                    <option value="jun">June</option>
+                                    <option value="jul">July</option>
+                                    <option value="aug">August</option>
+                                    <option value="sep">September</option>
+                                    <option value="oct">October</option>
+                                    <option value="nov">November</option>
+                                    <option value="dec">December</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>DAY OF WEEK</label>
+                            <div class="select-wrapper">
+                                <select name="day_of_week">
+                                    <option value="" disabled selected></option>
+                                    <option value="mon">Monday</option>
+                                    <option value="tue">Tuesday</option>
+                                    <option value="wed">Wednesday</option>
+                                    <option value="thu">Thursday</option>
+                                    <option value="fri">Friday</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group btn-container">
+                            <button type="submit" class="btn-submit">SUBMIT</button>
+                        </div>
+                    </div>
+
+                </form>
+            </section>
+
+            <section class="column">
+                <h2 class="section-title">SHOW THE RESULTS</h2>
+                
+                <div class="results-grid">
+                    <div class="result-box">
+                        <div class="box-header">Prediction Result</div>
+                        <div class="box-body">
+                            <div class="highlight-text font-bold" id="predictionResult">-</div>
+                            <p id="predictionText">-</p>
+                            <p class="score" id="probabilityScore">Probability Score: -</p>
+                        </div>
+                    </div>
+
+                    <div class="result-box">
+                        <div class="box-header">Opportunity Level</div>
+                        <div class="box-body">
+                            <div class="status-indicator">
+                                <span class="dot" id="opportunityDot"></span>
+                                <span class="highlight-text font-bold" id="opportunityLevel"></span>
+                            </div>
+                            <p id="opportunityMessage"></p>
+                        </div>
+                    </div>
+
+                    <div class="result-box">
+                        <div class="box-header">Top Influencing Factors</div>
+                        <div class="box-body factors-list">
+                            <p>✓ <strong></strong><br><span class="sub-text"></span></p>
+                            <p>✓ <strong></strong><br><span class="sub-text"></span></p>
+                            <p>✓ <strong></strong><br><span class="sub-text"></span></p>
+                            <p>✓ <strong></strong><br><span class="sub-text"></span></p>
+                            <p>✓ <strong></strong><br><span class="sub-text"></span></p>
+                        </div>
+                    </div>
+
+                    <div class="result-box">
+                        <div class="box-header">Customer Summary</div>
+                        <div class="box-body summary-table">
+                            <div class="summary-row"><span class="label">Age</span><span class="value" id="summaryAge">: -</span></div>
+                            <div class="summary-row"><span class="label">Job</span><span class="value" id="summaryJob">: -</span></div>
+                            <div class="summary-row"><span class="label">Marital Status</span><span class="value" id="summaryMarital">: -</span></div>
+                            <div class="summary-row"><span class="label">Education</span><span class="value" id="summaryEducation">: -</span></div>
+                            <div class="summary-row"><span class="label">Housing Loan</span><span class="value" id="summaryHousing">: -</span></div>
+                            <div class="summary-row"><span class="label">Personal Loan</span><span class="value" id="summaryLoan">: -</span></div>
+                            <div class="summary-row"><span class="label">Contact Type</span><span class="value" id="summaryContact">: -</span></div>
+                            <div class="summary-row"><span class="label">Month</span><span class="value" id="summaryMonth">: -</span></div>
+                            <div class="summary-row"><span class="label">Campaign Contacts</span><span class="value" id="summaryCampaign">: -</span></div>
+                            <div class="summary-row"><span class="label">Previous Contacts</span><span class="value" id="summaryprevious">: -</span></div>
+                            <div class="summary-row"><span class="label">Previous Outcome</span><span class="value" id="summaryPoutcome">: -</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-box recommendation-box">
+                    <div class="box-header">Recommendation</div>
+                    <div class="box-body">
+                        <p id="recommendationText">Waiting for prediction...</p>
+                        <p class="font-bold action-title">Recommended Actions:</p>
+                        <ul class="actions-list" id="recommendationList">
+                            <li>-</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </section>                                                                                                                                                          
+        </main>
+    </body>
+    <script src="{{ url_for('static', filename='js/submit.js') }}"></script> 
+    <script src="{{ url_for('static', filename='js/factors.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/opportunity.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/prediction.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/recommendation.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/summary.js') }}"></script>  
+    </html>
