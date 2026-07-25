@@ -1,0 +1,16 @@
+version: "3.9"
+
+services:
+  bank-marketing-app:
+    build: .
+    container_name: bank-marketing-app
+
+    ports:
+      - "5000:5000"
+
+    restart: unless-stopped
+
+    environment:
+      PYTHONUNBUFFERED: "1"
+
+    command: python -m web_app.app

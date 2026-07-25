@@ -1,0 +1,58 @@
+# ==============================
+# Python
+# ==============================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Virtual Environment
+venv/
+.venv/
+env/
+ENV/
+
+# Git
+.git/
+.gitignore
+
+# IDE
+.vscode/
+.idea/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Analysis notebooks
+analysis/
+evaluation/
+explore_data/
+
+# Power BI
+powerbi/
+
+# Screenshots
+screenshots/
+
+# Python cache
+.pytest_cache/
+.mypy_cache/
+
+# Operating System
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Build
+build/
+dist/
+
+# Docker
+Dockerfile.old
+docker-compose.yml
+
+# README (không cần trong image)
+README.md
